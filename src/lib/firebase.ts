@@ -13,14 +13,26 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID
 };
 
-let app: FirebaseApp;
-let auth: Auth;
-let db: Database;
-let storage: FirebaseStorage;
+// Firebase throws when initialized without a valid config (e.g. during a build
+// where the environment variables are not present). Defer that failure to the
+// call site instead of crashing every page that imports this module.
+const isConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
 
-app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
-auth = getAuth(app);
-db = getDatabase(app);
-storage = getStorage(app);
+let firebaseApp: FirebaseApp | undefined;
+
+if (isConfigured) {
+  firebaseApp = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+} else if (typeof window === "undefined") {
+  console.warn(
+    "Firebase is not configured. Set the NEXT_PUBLIC_FIREBASE_* environment variables to enable data access."
+  );
+}
+
+// The casts keep existing consumers unchanged; every data accessor already
+// checks its binding before use.
+const app = firebaseApp as FirebaseApp;
+const auth = (firebaseApp ? getAuth(firebaseApp) : undefined) as Auth;
+const db = (firebaseApp ? getDatabase(firebaseApp) : undefined) as Database;
+const storage = (firebaseApp ? getStorage(firebaseApp) : undefined) as FirebaseStorage;
 
 export { app, auth, db, storage };
