@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mehta's Mobiles
 
-## Getting Started
+**An online store for a Vadodara phone shop that specialises in open-box smartphones, with an AI shopping assistant, Razorpay checkout and OTP-verified doorstep delivery.**
 
-First, run the development server:
+**[Live demo →](https://mehtas-mobiles-platform-v-1-0-0-five.vercel.app)**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+<p>
+  <img src="docs/screenshot-desktop.jpg" alt="Mehta's Mobiles home page on desktop" width="72%">
+  <img src="docs/screenshot-mobile.jpg" alt="Mehta's Mobiles home page on mobile" width="22%">
+</p>
+
+## The problem
+
+Open-box phones are cheaper than new ones, but buyers worry about condition and returns. The shop needed a store that explains the open-box model clearly, takes payments online, and proves that the customer accepted the device at the door.
+
+## What it does
+
+**For shoppers**
+- Browse by category and brand, search, wishlist and cart
+- Razorpay checkout
+- Live order tracking, with the delivery agent's location on a map
+- **OTP handover:** the customer inspects the phone and only then shares a one-time code with the agent, which confirms delivery
+- **Mehta Assistant:** an AI chat (Gemini) that answers questions about products, open-box condition, delivery and returns, and stays on topic
+
+**For delivery agents** (`/driver`)
+- Available and active orders, navigation, live location sharing while out for delivery
+- Delivery can only be completed by entering the customer's OTP
+- An internal AI helper that explains delivery procedures
+
+**For the shop owner** (`/admin`)
+- Products, categories, brands, inventory and banners
+- Orders, delivery agents, shipments and delivery SLAs
+- Coupons, reviews, users and analytics
+
+## Tech stack
+
+| Area | Technology |
+|---|---|
+| Framework | Next.js 15 (App Router), React 19, TypeScript |
+| UI | Tailwind CSS, Radix UI, Framer Motion |
+| State | Zustand |
+| Auth & data | Firebase Authentication, Firebase Realtime Database |
+| Payments | Razorpay |
+| AI | Google Gemini via the Vercel AI SDK |
+| Email | Nodemailer (order and OTP emails) |
+| Hosting | Vercel |
+
+## Project structure
+
+```
+src/
+  app/
+    (store pages)     products, cart, checkout, orders/[id]/track, wishlist, account
+    admin/            owner dashboard: products, orders, inventory, delivery, coupons…
+    driver/           delivery agent app
+    api/assistant/    AI assistant endpoint
+    api/razorpay/     create and verify payments
+  components/         Navbar, ProductCard, MehtaAssistant, home sections, ui/
+  contexts/           AuthContext (Firebase Auth)
+  lib/                firebase.ts, store.ts (Zustand), types.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Requirements: Node.js 20+, a Firebase project (Auth + Realtime Database), a Razorpay test account and a Gemini API key.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+cp .env.example .env.local   # fill in your own keys; never commit this file
+npm run dev                  # http://localhost:3000
+```
 
-## Learn More
+## Author
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built by **Rudraksh Patel**: [portfolio](https://rudraksh-portfolio-cinematic.vercel.app) · [GitHub](https://github.com/progammer24052025-png)
